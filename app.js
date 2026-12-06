@@ -773,12 +773,9 @@
       const title = g.sec.unknown ? 'NEEDS AN AISLE' : g.sec.num ? `${g.sec.kicker} ${g.sec.num}`.toUpperCase() : g.sec.word.toUpperCase();
       lines.push('', title);
       for (const it of g.items) {
-        const p = priceFor(it);
-        lines.push(`${it.checked ? '☑' : '☐'} ${it.name}${it.qty ? ` (${it.qty})` : ''}${p ? `  ${p.src === 'ai' ? '≈' : ''}${money(p.total)}` : ''}`);
+        lines.push(`${it.checked ? '☑' : '☐'} ${it.name}${it.qty ? ` (${it.qty})` : ''}`);
       }
     }
-    const t = totals();
-    if (t.priced) lines.push('', `${t.est ? 'Estimated total ≈ ' : 'Total '}${money(t.all)}${t.missing ? ` (${t.missing} not priced)` : ''}`);
     return lines.join('\n');
   }
   async function shareList() {
