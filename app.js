@@ -1102,13 +1102,15 @@
   async function fetchAiStatus() {
     try { const r = await fetch('/api/ai', { cache: 'no-store' }); ai.enabled = r.ok ? !!(await r.json()).enabled : false; }
     catch (e) { ai.enabled = false; }
+    el.couponBtn.hidden = !ai.enabled;
+    $('[data-act="coupons"]').hidden = !ai.enabled;
     render();
   }
 
   function priceFor(it) {
     const sp = pricesFor(state.storeId)[keyOf(it.name)];
     if (sp && sp.price > 0) return { total: sp.price * qtyMult(it.qty), unit: sp.price, src: 'shop', reports: sp.reports };
-    const e = estimates[estKey(it)];
+    const e = ai.enabled === true ? estimates[estKey(it)] : null;
     if (e) return { total: e.lineTotal, unit: e.unitPrice, unitLabel: e.unit, src: 'ai' };
     return null;
   }
@@ -1217,6 +1219,7 @@
   let couponRun = { busy: false, error: '', started: 0 };
   let couponTick = null;
   function couponsFor(it) {
+    if (ai.enabled !== true) return [];
     const c = state.coupons;
     if (!c || !Array.isArray(c.list)) return [];
     const n = it.name.trim().toLowerCase();

@@ -1,7 +1,8 @@
 // AI helpers for Aisle List: price estimates and a coupon-finding agent, both run through the
 // OpenAI API on the server. The key is read ONLY from the OPENAI_API_KEY environment variable
 // (set privately on Railway) — it is never written in this repo and never sent to the browser.
-// Without it, the endpoints answer 503 and the rest of the app works as before.
+// External AI is off by default. To opt in, set EXTERNAL_AI_ENABLED=true and configure the key.
+const enabled = () => process.env.EXTERNAL_AI_ENABLED === 'true' && !!process.env.OPENAI_API_KEY;
 'use strict';
 
 const fs = require('fs');
@@ -14,7 +15,7 @@ const COUPON_MODEL = process.env.OPENAI_COUPON_MODEL || 'gpt-6.1-sol';
 
 let client = null;
 function ai() {
-  if (!process.env.OPENAI_API_KEY) return null;
+  if (!enabled()) return null;
   if (!client) {
     const mod = require('openai');
     const OpenAI = mod.default || mod.OpenAI || mod;
@@ -22,7 +23,6 @@ function ai() {
   }
   return client;
 }
-const enabled = () => !!process.env.OPENAI_API_KEY;
 
 // ── Small JSON-file cache (one file per kind) ───────────────────────────────────────
 function fileCache(dir, name, ttlMs, maxEntries) {
