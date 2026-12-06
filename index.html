@@ -424,8 +424,6 @@
   .progress-label .pl-total { font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
   .count-dot { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; line-height: 1; }
   .count-dot[hidden] { display: none; }
-  #couponBtn { position: relative; }
-  #couponBtn[hidden], [data-act="coupons"][hidden] { display: none; }
   .foot-total { margin-bottom: 8px; font-size: 14px; color: var(--ink-2); }
   .foot-total b { color: var(--ink); font-size: 16px; }
   .foot-total span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
@@ -501,7 +499,6 @@
     .progress-label:has(.pl-total) .pl-text { display: none; }
     .progress-label .pl-total { font-size: 14px; }
     .progress-label .pl-word { display: none; }
-    #couponBtn .count-dot { position: absolute; top: -5px; right: -5px; }
     .section { grid-template-columns: 62px minmax(0, 1fr); }
     .sign .k { font-size: 9.5px; letter-spacing: .12em; }
     .items { padding: 0 4px 6px; }
@@ -593,10 +590,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>
             <span class="lbl">Hide done</span>
           </button>
-          <button class="btn sm" id="couponBtn" type="button" hidden title="Find coupons and rebates for your list">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>
-            <span class="lbl">Coupons</span><span class="count-dot" id="couponCount" hidden></span>
-          </button>
           <button class="btn sm" id="saveListBtn" type="button" title="Save this list or load a saved one">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             <span class="lbl">Save</span>
@@ -609,7 +602,6 @@
             <div class="menu" id="menu" role="menu">
               <button role="menuitem" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span id="shareLabel">Share / copy list</span></button>
               <button role="menuitem" data-act="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Print</button>
-              <button role="menuitem" data-act="coupons" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Find coupons</button>
               <button role="menuitem" data-act="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved lists</button>
               <hr />
               <button role="menuitem" data-act="uncheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Uncheck everything</button>
@@ -726,30 +718,6 @@
       <div id="savedList"></div>
       <div class="sync-box" id="syncBox"></div>
     </div>
-  </dialog>
-
-  <!-- Price for one item -->
-  <dialog class="sheet" id="priceSheet" aria-labelledby="priceTitle">
-    <div class="sheet-head">
-      <div>
-        <h2 id="priceTitle">Price</h2>
-        <p id="priceSub"></p>
-      </div>
-      <button class="btn sm ghost x" type="button" data-close aria-label="Close">✕</button>
-    </div>
-    <div class="sheet-body" id="priceBody"></div>
-  </dialog>
-
-  <!-- Coupon finder -->
-  <dialog class="sheet" id="couponSheet" aria-labelledby="couponTitle">
-    <div class="sheet-head">
-      <div>
-        <h2 id="couponTitle">Coupons</h2>
-        <p>Manufacturer coupons and rebates for what’s on your list.</p>
-      </div>
-      <button class="btn sm ghost x" type="button" data-close aria-label="Close">✕</button>
-    </div>
-    <div class="sheet-body" id="couponBody"></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" type="button" hidden>Undo</button></div>
