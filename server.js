@@ -355,8 +355,10 @@ const server = http.createServer(async (req, res) => {
 
   if (url.pathname === '/api/aisles') return handleAisles(req, res, url);
   if (url.pathname === '/api/prices') return handlePrices(req, res, url);
-  if (url.pathname === '/api/estimate') return handleEstimate(req, res);
-  if (url.pathname === '/api/coupons') return handleCoupons(req, res);
+  if (url.pathname === '/api/estimate' || url.pathname === '/api/coupons') {
+    if (!AI.enabled()) return json(res, 503, { error: 'External AI features are disabled.' });
+    return url.pathname === '/api/estimate' ? handleEstimate(req, res) : handleCoupons(req, res);
+  }
   if (url.pathname === '/api/ai') return json(res, 200, { enabled: AI.enabled() });
 
   if (url.pathname === '/healthz') return send(res, 200, 'ok', 'text/plain');
